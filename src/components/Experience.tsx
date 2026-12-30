@@ -5,6 +5,7 @@ interface ExperienceItem {
     description: string
     achievements: string[]
     technologies: string[]
+    publication?: string
 }
 
 const experiences: ExperienceItem[] = [
@@ -30,9 +31,10 @@ const experiences: ExperienceItem[] = [
         achievements: [
             'Desarrollo de herramientas de calibración con Python y Excel, reduciendo aproximadamente un 80% el tiempo de calibración.',
             'Análisis y procesamiento de resultados de modelos estructurales utilizando herramientas computacionales.',
-            'Contribución a una publicación científica en Bulletin of Earthquake Engineering sobre el comportamiento de anclajes en estructuras de hormigón armado.',
+            'Primer autor de un artículo científico publicado en Bulletin of Earthquake Engineering, sobre la  influencia de la histéresis de corte del anclaje sobre la respuesta sísmica de componentes no estructurales en edificios de hormigón armado.',
         ],
         technologies: ['Python', 'Excel', 'Ruaumoko', 'Investigación'],
+        publication: 'https://link.springer.com/article/10.1007/s10518-023-01642-w',
     },
 ]
 
@@ -76,11 +78,28 @@ function Experience() {
                             {experience.achievements.map((achievement) => (
                                 <li key={achievement}>
                                     {achievement}
+
+                                    {experience.publication &&
+                                        achievement.startsWith('Primer autor') && (
+                                            <>
+                                                {' '}
+                                                <a
+                                                    href={experience.publication}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="experience-publication"
+                                                    style={{ fontWeight: 'bold' }}
+                                                >
+                                                    Ver publicación científica ↗
+                                                </a>
+                                            </>
+                                        )}
                                 </li>
                             ))}
                         </ul>
 
                         <div className="experience-technologies">
+
                             {experience.technologies.map((technology) => (
                                 <span
                                     className="experience-tag"
